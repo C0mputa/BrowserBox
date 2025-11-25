@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>BrowserBox</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: #222;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #f4f4f4;
+    }
+    #app {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: #1b1b1b;
+    }
+    #topBar {
+      flex: 0 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      padding: 4px 6px;
+      gap: 4px;
+      background: #303030;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.6);
+      font-size: 12px;
+    }
+    #topBar > * {
+      flex-shrink: 0;
+    }
+    .stat {
+      margin-right: 8px;
+      white-space: nowrap;
+    }
+    select, button, input[type="range"] {
+      font-size: 12px;
+      border-radius: 4px;
+      border: none;
+      padding: 3px 6px;
+      background: #444;
+      color: #f4f4f4;
+    }
+    button {
+      padding: 4px 8px;
+    }
+    button.active {
+      background: #76b041;
+      color: #111;
+    }
+    #brushSizeLabel {
+      white-space: nowrap;
+      margin-left: 4px;
+    }
+    #canvasContainer {
+      flex: 1 1 auto;
+      position: relative;
+    }
+    #gameCanvas {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      background: #2c2c2c;
+      image-rendering: pixelated;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <div id="topBar">
+      <span class="stat" id="dateDisplay">1/1/1</span>
+      <span class="stat" id="humanCountDisplay">Humans: 0</span>
+      <span class="stat" id="deathCountDisplay">Deaths: 0</span>
+      <span class="stat" id="murderCountDisplay">Murders: 0</span>
+      <span class="stat" id="birthCountDisplay">Births: 0</span>
+
+      <select id="toolSelect">
+        <option value="paint">Paint</option>
+        <option value="human">Place human</option>
+        <option value="meteor">Meteor</option>
+        <option value="erase">Erase</option>
+      </select>
+
+      <select id="brushSelect">
+        <option value="sand">Sand</option>
+        <option value="grass_light">Grass (light)</option>
+        <option value="grass_dark">Grass (dark)</option>
+        <option value="tree1">Tree</option>
+        <option value="tree2">Fat tree</option>
+        <option value="tree3">Pine tree</option>
+        <option value="tree_random">Random tree</option>
+        <option value="water_shallow">Water (shallow)</option>
+        <option value="water_mid">Water (close)</option>
+        <option value="water_deep">Water (deep)</option>
+        <option value="hill">Hill</option>
+        <option value="mountain">Mountain</option>
+        <option value="road">Road</option>
+        <option value="fire">Fire</option>
+        <option value="dirt">Dirt</option>
+      </select>
+
+      <span id="brushSizeLabel">Brush: <span id="brushSizeValue">2</span></span>
+      <input id="brushSize" type="range" min="1" max="6" step="1" value="2" />
+
+      <button id="newMapBtn">New map</button>
+    </div>
+    <div id="canvasContainer">
+      <canvas id="gameCanvas"></canvas>
+    </div>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
+
